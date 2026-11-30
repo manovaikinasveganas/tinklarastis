@@ -5,7 +5,7 @@ on:
     branches: [public]
   workflow_dispatch:
   schedule:
-    - cron: '0 0 * * *'
+    - cron: '50 23 * * *'
       timezone: "Europe/Vilnius"
 
 env:
@@ -33,7 +33,7 @@ jobs:
         run: zola build
       - name: Open calendar days
         run: |
-          today=$(TZ=Europe/Vilnius date +%F)
+          today=$(TZ=Europe/Vilnius date -d '+15 minutes' +%F)
           n=$(( ($(date -ud "$today" +%s) - $(date -ud "$CALENDAR_START" +%s)) / 86400 + 1 ))
           echo "days.forEach((d, i) => d.open = d.open || i <= $n)" >> public/kalendorius/days.js
           sed -i "s/days\.js?v=[0-9]*/days.js?v=$GITHUB_RUN_NUMBER/" public/kalendorius.html
