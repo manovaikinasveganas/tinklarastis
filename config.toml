@@ -69,13 +69,13 @@ title = "Ingredientai"
 url = "/ingredientai/"
 
 [[extra.nav_main]]
+title = "🎄 Advento kalendorius"
+url = "/kalendorius"
+
+[[extra.nav_main]]
 title = "Žurnalas"
 url = "/zurnalas"
 target = "_blank"
-
-[[extra.nav_main]]
-title = "🎄 Advento kalendorius"
-url = "/kalendorius"
 
 # - title: "Restoranai"
 #   url: /restoranai/
