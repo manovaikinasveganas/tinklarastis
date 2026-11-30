@@ -6,8 +6,8 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Great+Vibes">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Mulish">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Mountains+of+Christmas">
-    <link rel="stylesheet" href="kalendorius/style.css?v=29">
-    <script src="kalendorius/days.js?v=225"></script>
+    <link rel="stylesheet" href="kalendorius/style.css?v=35">
+    <script src="kalendorius/days.js?v=226"></script>
     <script src="kalendorius/main.js?v=4"></script>
 <style>
 html {
@@ -88,6 +88,10 @@ html {
                 }
             })
 
+            const modal = document.getElementById("day-modal")
+            const modalContent = document.getElementById("modal-content")
+            let openedFrom = null
+
             for (i = 1; i <= 25; i++) {
                 const dayIndex = i
                 $(`#day${dayIndex}-button`).click(function () {
@@ -97,6 +101,11 @@ html {
                         $("#day-modal").css("display", "block")
                         $("#wreath-title").text(day.movie)
                         $("#wreath-link").attr("href", day.movieLink);
+                        openedFrom = this
+                        this.classList.add("open")
+                        const jump = { duration: 400, easing: "cubic-bezier(.3, 1.3, .5, 1)" }
+                        modal.animate({ backgroundColor: "transparent", offset: 0 }, jump)
+                        modalContent.animate(growFrom(modalContent, this), jump)
                     } else {
                         console.log("no data")
                     }
@@ -106,20 +115,44 @@ html {
                     $(`#day${dayIndex}-button`).removeClass('day-button');
                     $(`#day${dayIndex}-button`).addClass('day-button-closed');
                 }
-
-                $("span.close").click(function () {
-                    $("#day-modal").css("display", "none")
-                    $("#day-content").remove()
-                    $("#day-image").remove()
-                })
-                $("#day-modal.modal").click(function () {
-                    $("#day-modal").css("display", "none")
-                    $("#day-content").remove()
-                })
-                $('#modal-content.modal-content').click(function (e) {
-                    e.stopPropagation();
-                });
             }
+
+            $("span.close").click(closeDay)
+            $("#day-modal.modal").click(closeDay)
+            $('#modal-content.modal-content').click(function (e) {
+                e.stopPropagation();
+            });
+
+            function closeDay() {
+                const from = openedFrom
+                if (!from) return
+                openedFrom = null
+                modalContent.getAnimations().forEach(a => a.cancel())
+                const jump = { duration: 300, easing: "cubic-bezier(.5, 0, .7, -.3)", fill: "forwards" }
+                const fade = modal.animate({ backgroundColor: "transparent" }, jump)
+                const shrink = modalContent.animate(growFrom(modalContent, from).reverse(), jump)
+                shrink.onfinish = function () {
+                    $("#day-modal").css("display", "none")
+                    $("#day-content").remove()
+                    fade.cancel()
+                    shrink.cancel()
+                    from.classList.remove("open")
+                }
+            }
+
+            $(".day-button").on("mouseenter", function () {
+                const door = this.firstElementChild
+                let x = 0, y = 0
+                for (let el = door; el; el = el.offsetParent) {
+                    x += el.offsetLeft + el.clientLeft
+                    y += el.offsetTop + el.clientTop
+                }
+                const body = document.body.getBoundingClientRect()
+                door.style.setProperty("--x", `${x}px`)
+                door.style.setProperty("--y", `${y}px`)
+                door.style.setProperty("--bw", `${body.width}px`)
+                door.style.setProperty("--bh", `${body.height}px`)
+            })
         });
 
         $(document).keyup(function (e) {
@@ -127,6 +160,18 @@ html {
                 $("span.close").click()
             }
         });
+
+        function growFrom(el, from) {
+            const a = from.getBoundingClientRect(), b = el.getBoundingClientRect()
+            return [
+                {
+                    transformOrigin: "0 0",
+                    transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})`,
+                    opacity: 0
+                },
+                { transformOrigin: "0 0", transform: "none", opacity: 1 }
+            ]
+        }
 
         function getRemainingDays() {
             today = new Date();
@@ -138,8 +183,7 @@ html {
 
         function setRemainingDays() {
             today = new Date();
-            var christmas = new Date(today.getFullYear(), 11, 26);
-            //if (true) {
+            var christmas = new Date(today.getFullYear(), 11, 25);
             if (today.getMonth() == 11 && today.getDate() == 25) {
                 christmas.setFullYear(christmas.getFullYear() + 1);
                 $("#time-left-text").text("Sveikiname su Kalėdomis!")
@@ -153,14 +197,97 @@ html {
 </head>
 
 <body>
-    <!-- <div class="snow"></div> -->
+    <div class="snow"></div>
     <div class="vignette" />
     <div class="container">
         <p id="time-left-text">Iki kaledų liko XX d.!</p>
-        <p class="text">Iki susitikimo gruodį!</p>
-        <p class="text">O kol kas daugiau receptų galite rasti <u><a href="https://augalinismaistas.lt/receptai/">čia.</a></u></p>
+        <!-- <p>Advento kalendorius</p> -->
+        <div class="center">
+            <div id="day1-button" class="day-button">
+                <div class="day-button-cover">1</div>
+            </div>
+            <div id="day2-button" class="day-button">
+                <div class="day-button-cover">2</div>
+            </div>
+            <div id="day3-button" class="day-button">
+                <div class="day-button-cover">3</div>
+            </div>
+            <div id="day4-button" class="day-button">
+                <div class="day-button-cover">4</div>
+            </div>
+            <div id="day5-button" class="day-button">
+                <div class="day-button-cover">5</div>
+            </div>
+            <div id="day6-button" class="day-button">
+                <div class="day-button-cover">6</div>
+            </div>
+            <div id="day7-button" class="day-button">
+                <div class="day-button-cover">7</div>
+            </div>
+            <div id="day8-button" class="day-button">
+                <div class="day-button-cover">8</div>
+            </div>
+            <div id="day9-button" class="day-button">
+                <div class="day-button-cover">9</div>
+            </div>
+            <div id="day10-button" class="day-button">
+                <div class="day-button-cover">10</div>
+            </div>
+            <div id="day11-button" class="day-button">
+                <div class="day-button-cover">11</div>
+            </div>
+            <div id="day12-button" class="day-button">
+                <div class="day-button-cover">12</div>
+            </div>
+            <div id="day13-button" class="day-button">
+                <div class="day-button-cover">13</div>
+            </div>
+            <div id="day14-button" class="day-button">
+                <div class="day-button-cover">14</div>
+            </div>
+            <div id="day15-button" class="day-button">
+                <div class="day-button-cover">15</div>
+            </div>
+            <div id="day16-button" class="day-button">
+                <div class="day-button-cover">16</div>
+            </div>
+            <div id="day17-button" class="day-button">
+                <div class="day-button-cover">17</div>
+            </div>
+            <div id="day18-button" class="day-button">
+                <div class="day-button-cover">18</div>
+            </div>
+            <div id="day19-button" class="day-button">
+                <div class="day-button-cover">19</div>
+            </div>
+            <div id="day20-button" class="day-button">
+                <div class="day-button-cover">20</div>
+            </div>
+            <div id="day21-button" class="day-button">
+                <div class="day-button-cover">21</div>
+            </div>
+            <div id="day22-button" class="day-button">
+                <div class="day-button-cover">22</div>
+            </div>
+            <div id="day23-button" class="day-button">
+                <div class="day-button-cover">23</div>
+            </div>
+            <div id="day24-button" class="day-button">
+                <div class="day-button-cover">24</div>
+            </div>
+            <div id="day25-button" class="day-button">
+                <div class="day-button-cover">25</div>
+            </div>
+
+            <div id="day-modal" class="modal">
+                <div id="modal-content" class="modal-content">
+                    <span class="close">&times;</span>
+                </div>
+            </div>
+
+        </div>
         <div class="footer">
-            <a style="color:white;" href="https://augalinismaistas.lt/" target="_blank">🌱 augalinismaistas.lt | 2025</a>
+            <a style="color:white;" href="https://augalinismaistas.lt/" target="_blank">🌱 augalinismaistas.lt | 2026</a>
         </div>
     </div>
     <div id="socials">

@@ -73,8 +73,10 @@ title = "Žurnalas"
 url = "/zurnalas"
 target = "_blank"
 
-# - title: "🎄 Kalėdinis kalendorius"
-#   url: /kalendorius
+[[extra.nav_main]]
+title = "🎄 Kalėdinis kalendorius"
+url = "/kalendorius"
+
 # - title: "Restoranai"
 #   url: /restoranai/
 
