@@ -10,7 +10,7 @@ function renderDay(dayIndex, day) {
         <div class="column-text">
             <p id="day-text-content">${true ? '' : day.movie}
                 <zero-md src="kalendorius/days/${dayIndex}.md">
-                    <template><link rel="stylesheet" href="kalendorius/markdown-styles.css?v=2" /></template>
+                    <template><link rel="stylesheet" href="kalendorius/markdown-styles.css?v=3" /></template>
                     <template data-append>
                         <style>
                             @media (min-aspect-ratio: 3/4) or (max-height: 835px) {
@@ -46,7 +46,7 @@ function renderDay(dayIndex, day) {
     ">
 
         <!-- back side -->
-        <img src="../../kalendorius/card-back.png" style="
+        <img src="../../kalendorius/card-back.png?v=228" style="
             position:absolute;
             inset:0;
             width:100%;
@@ -57,7 +57,7 @@ function renderDay(dayIndex, day) {
         ">
 
         <!-- front side -->
-        <img src="../../kalendorius/card-day${dayIndex}.png" style="
+        <img src="../../kalendorius/card-day${dayIndex}.png?v=228" style="
             position:absolute;
             inset:0;
             width:100%;
@@ -68,7 +68,7 @@ function renderDay(dayIndex, day) {
             border-radius:8px;
         ">
     </div>
-    <a href="zurnalas.html" target="_blank" style="
+    <a href="https://ko-fi.com/manovyrasveganas" target="_blank" style="
         display:block;
         margin:40px 0 0;
         margin-left: auto;
@@ -86,7 +86,7 @@ function renderDay(dayIndex, day) {
         font-size: 18px;
         width: 80%;
    ">
-        Patiko kalendorius?<br> Paremkite mus ir atraskite dar daugiau receptų naujame žurnalo „Valgyk&nbsp;Daugiau&nbsp;Daržovių“ numeryje! 👈
+        Patiko kalendorius?<br> Pavaišink mus kava paspaudęs čia. 👈<br>Ir nepamiršk parsisiųsti remėjams sukurtų receptų rinkinių mūsų Ko-Fi platformoje.
     </a>
 </div>
 

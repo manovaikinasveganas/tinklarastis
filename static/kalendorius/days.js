@@ -4,7 +4,7 @@ days[1] = {
     movie: "Edvardas Žirkliarankis",
     movieLink: "https://www.youtube.com/watch?v=TBHIO60whNw",
     open: true,
-    image: "../../pav/linzer_augen.jpg",
+    image: "../../pav/lietiniai.jpg",
 }
 
 days[2] = {
