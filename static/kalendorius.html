@@ -7,8 +7,8 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Mulish">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Mountains+of+Christmas">
     <link rel="stylesheet" href="kalendorius/style.css?v=36">
-    <script src="kalendorius/days.js?v=228"></script>
-    <script src="kalendorius/main.js?v=5"></script>
+    <script src="kalendorius/days.js?v=229"></script>
+    <script src="kalendorius/main.js?v=6"></script>
 <style>
 html {
   height: 100%;
@@ -66,27 +66,8 @@ html {
     <script type="module" src="https://cdn.jsdelivr.net/npm/zero-md@3?register"></script>
     <script>
         $(document).ready(function () {
-            setRemainingDays()
-
-            document.addEventListener("visibilitychange", function () {
-                console.log("Page in focus")
-                var previousRemainingDays = localStorage.getItem("previousRemainingDays");
-                var currentRemainingDays = getRemainingDays()
-                localStorage.setItem("previousRemainingDays", currentRemainingDays)
-                if (previousRemainingDays && previousRemainingDays != currentRemainingDays) {
-                    console.log("Day changed - refreshing")
-                    $.ajax({
-                        url: 'kalendorius/days.js',
-                        headers: {
-                            "Pragma": "no-cache",
-                            "Expires": -1,
-                            "Cache-Control": "no-cache"
-                        }
-                    }).done(function () {
-                        window.location.reload(true);
-                    });
-                }
-            })
+            tick()
+            setInterval(tick, 1000)
 
             const modal = document.getElementById("day-modal")
             const modalContent = document.getElementById("modal-content")
@@ -96,7 +77,7 @@ html {
                 const dayIndex = i
                 $(`#day${dayIndex}-button`).click(function () {
                     var day = days[dayIndex]
-                    if (day && day.open) {
+                    if (day && isOpen(dayIndex)) {
                         $("#modal-content").append(renderDay(dayIndex, day))
                         $("#day-modal").css("display", "block")
                         $("#wreath-title").text(day.movie)
@@ -110,11 +91,6 @@ html {
                         console.log("no data")
                     }
                 })
-
-                if (!days[dayIndex] || !days[dayIndex].open) {
-                    $(`#day${dayIndex}-button`).removeClass('day-button');
-                    $(`#day${dayIndex}-button`).addClass('day-button-closed');
-                }
             }
 
             $("span.close").click(closeDay)
@@ -140,7 +116,7 @@ html {
                 }
             }
 
-            $(".day-button").on("mouseenter", function () {
+            $(".center").on("mouseenter", ".day-button", function () {
                 const door = this.firstElementChild
                 let x = 0, y = 0
                 for (let el = door; el; el = el.offsetParent) {
@@ -173,12 +149,12 @@ html {
             ]
         }
 
-        function getRemainingDays() {
-            today = new Date();
-            var christmas = new Date(today.getFullYear(), 11, 25);
-            var oneDayInMilliseconds = 1000 * 60 * 60 * 24;
-            var daysLeft = Math.ceil((christmas.getTime() - today.getTime()) / (oneDayInMilliseconds));
-            return daysLeft;
+        function tick() {
+            setRemainingDays()
+            for (let i = 1; i <= 25; i++) {
+                const open = !!days[i] && isOpen(i)
+                $(`#day${i}-button`).toggleClass("day-button", open).toggleClass("day-button-closed", !open)
+            }
         }
 
         function setRemainingDays() {

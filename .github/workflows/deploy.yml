@@ -4,12 +4,6 @@ on:
   push:
     branches: [public]
   workflow_dispatch:
-  schedule:
-    - cron: '50 23 * * *'
-      timezone: "Europe/Vilnius"
-
-env:
-  CALENDAR_START: "2026-12-01"
 
 permissions:
   contents: read
@@ -31,12 +25,12 @@ jobs:
           tool: zola@0.22.1
       - name: Build
         run: zola build
-      - name: Open calendar days
+      - name: Obfuscate calendar js
         run: |
-          today=$(TZ=Europe/Vilnius date -d '+15 minutes' +%F)
-          n=$(( ($(date -ud "$today" +%s) - $(date -ud "$CALENDAR_START" +%s)) / 86400 + 1 ))
-          echo "days.forEach((d, i) => d.open = d.open || i <= $n)" >> public/kalendorius/days.js
-          sed -i "s/days\.js?v=[0-9]*/days.js?v=$GITHUB_RUN_NUMBER/" public/kalendorius.html
+          for f in public/kalendorius/{days,main}.js; do
+            b=$(base64 < "$f" | tr -d '\n')
+            echo "eval(decodeURIComponent(escape(atob('$b'))))" > "$f"
+          done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
