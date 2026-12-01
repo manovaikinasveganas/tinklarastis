@@ -517,6 +517,12 @@ a:active {
     overflow-y: scroll;
 }
 
+.column-text::after {
+    content: "";
+    display: block;
+    height: 200px;
+}
+
 /* Clear floats after the columns */
 .row:after {
     content: "";

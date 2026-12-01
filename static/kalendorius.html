@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Great+Vibes">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Mulish">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Mountains+of+Christmas">
-    <link rel="stylesheet" href="kalendorius/style.css?v=36">
+    <link rel="stylesheet" href="kalendorius/style.css?v=37">
     <script src="kalendorius/days.js?v=229"></script>
     <script src="kalendorius/main.js?v=6"></script>
 <style>
@@ -79,6 +79,10 @@ html {
                     var day = days[dayIndex]
                     if (day && isOpen(dayIndex)) {
                         $("#modal-content").append(renderDay(dayIndex, day))
+                        $("#day-content .column-text").on("scroll", function () {
+                            const atBottom = this.scrollTop + this.clientHeight >= this.scrollHeight - 200
+                            $("#day-content .down-arrow").css("visibility", atBottom ? "hidden" : "")
+                        })
                         $("#day-modal").css("display", "block")
                         $("#wreath-title").text(day.movie)
                         $("#wreath-link").attr("href", day.movieLink);
