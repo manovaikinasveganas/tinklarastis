@@ -10,7 +10,7 @@ function renderDay(dayIndex, day) {
         <div class="column-text">
             <p id="day-text-content">${true ? '' : day.movie}
                 <zero-md src="kalendorius/days/${dayIndex}.md">
-                    <template><link rel="stylesheet" href="kalendorius/markdown-styles.css?v=3" /></template>
+                    <template><link rel="stylesheet" href="kalendorius/markdown-styles.css?v=4" /></template>
                     <template data-append>
                         <style>
                             @media (min-aspect-ratio: 3/4) or (max-height: 835px) {
@@ -46,7 +46,7 @@ function renderDay(dayIndex, day) {
     ">
 
         <!-- back side -->
-        <img src="../../kalendorius/card-back.png?v=228" style="
+        <img src="../../kalendorius/card-back.png?v=229" style="
             position:absolute;
             inset:0;
             width:100%;
@@ -57,7 +57,7 @@ function renderDay(dayIndex, day) {
         ">
 
         <!-- front side -->
-        <img src="../../kalendorius/card-day${dayIndex}.png?v=228" style="
+        <img src="../../kalendorius/card-day${dayIndex}.png?v=229" style="
             position:absolute;
             inset:0;
             width:100%;

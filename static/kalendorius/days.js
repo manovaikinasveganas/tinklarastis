@@ -10,7 +10,7 @@ days[1] = {
 days[2] = {
     movie: "Bridžitos Džones dienoraštis",
     movieLink: "https://www.youtube.com/watch?v=xjlKnDWZYzc",
-    image: "../../pav/kopustai.jpg",
+    image: "../../pav/petra.jpg",
 }
 
 days[3] = {
