@@ -9,7 +9,7 @@ function renderDay(dayIndex, day) {
 
         <div class="column-text">
             <p id="day-text-content">${true ? '' : day.movie}
-                <zero-md src="kalendorius/days/${dayIndex}.md">
+                <zero-md src="kalendorius/days/${dayIndex}.md?t=${Date.now()}">
                     <template><link rel="stylesheet" href="kalendorius/markdown-styles.css?v=4" /></template>
                     <template data-append>
                         <style>

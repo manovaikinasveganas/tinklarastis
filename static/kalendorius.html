@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Mountains+of+Christmas">
     <link rel="stylesheet" href="kalendorius/style.css?v=37">
     <script src="kalendorius/days.js?v=229"></script>
-    <script src="kalendorius/main.js?v=6"></script>
+    <script src="kalendorius/main.js?v=7"></script>
 <style>
 html {
   height: 100%;
@@ -157,8 +157,22 @@ html {
             ]
         }
 
+        const nextUnlock = firstDay + (Math.floor((Date.now() - firstDay) / 864e5) + 1) * 864e5
+        let refreshing
+
+        function refresh() {
+            if (refreshing || document.getElementById("day-content")) return
+            refreshing = true
+            const urls = [...document.querySelectorAll("script[src], link[rel=stylesheet]")]
+                .map(e => e.src || e.href)
+                .filter(u => u.startsWith(location.origin))
+            Promise.all(urls.map(u => fetch(u, { cache: "reload" }).then(r => r.arrayBuffer())))
+                .then(() => location.reload(), () => refreshing = false)
+        }
+
         function tick() {
             setRemainingDays()
+            if (Date.now() >= nextUnlock) return refresh()
             for (let i = 1; i <= 25; i++) {
                 const open = !!days[i] && isOpen(i)
                 $(`#day${i}-button`).toggleClass("day-button", open).toggleClass("day-button-closed", !open)
