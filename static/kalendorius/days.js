@@ -22,7 +22,7 @@ days[3] = {
 days[4] = {
     movie: "Kietas riešutėlis",
     movieLink: "https://www.youtube.com/watch?v=jaJuwKCmJbY",
-    image: "../../pav/ryziu_pudingas_danija.jpg",
+    image: "../../pav/gemista.jpg",
 }
 
 days[5] = {
