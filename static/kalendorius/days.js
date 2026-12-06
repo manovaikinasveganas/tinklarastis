@@ -40,7 +40,7 @@ days[6] = {
 days[7] = {
     movie: "Kvaišų šeimynėlė švenčia Kalėdas. 1989 m.",
     movieLink: "https://www.youtube.com/watch?v=NBTTipJX-h4",
-    image: "../../pav/zaliuju_pupeliu_troskinys.jpg",
+    image: "../../pav/pyrageliaisucukinija.jpg",
 }
 
 days[8] = {
