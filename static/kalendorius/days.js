@@ -46,7 +46,7 @@ days[7] = {
 days[8] = {
     movie: "Apsikeitimas vietomis. 1983 m.",
     movieLink: "https://www.youtube.com/watch?v=Fupg2r1EJ9w",
-    image: "../../pav/makaronai_kalendoriui.jpg",
+    image: "../../pav/kirokava.jpg",
 }
 
 days[9] = {
