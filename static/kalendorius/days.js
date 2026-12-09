@@ -58,7 +58,7 @@ days[9] = {
 days[10] = {
     movie: "Berniukas vardu Kalėdos",
     movieLink: "https://www.youtube.com/watch?v=aFI_aiidke0",
-    image: "../../pav/raudonieji_kopustai.jpg",
+    image: "../../pav/tofupudingas.jpg",
 }
 
 days[11] = {
