@@ -64,7 +64,7 @@ days[10] = {
 days[11] = {
     movie: "Kalėdos (Noel)",
     movieLink: "https://www.youtube.com/watch?v=8Dcq9P8l3B8",
-    image: "../../pav/puncas-vaikams.jpg",
+    image: "../../pav/eglute.jpg",
 }
 
 days[12] = {
