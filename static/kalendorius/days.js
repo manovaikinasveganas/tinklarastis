@@ -70,7 +70,7 @@ days[11] = {
 days[12] = {
     movie: "Tyli naktis",
     movieLink: "https://www.youtube.com/watch?v=MukZcsN1ySU",
-    image: "../../pav/marble_cake.jpg",
+    image: "../../pav/ziediniukopustusriuba.jpg",
 }
 
 days[13] = {
