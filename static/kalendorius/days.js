@@ -76,7 +76,7 @@ days[12] = {
 days[13] = {
     movie: "Reimis ir Džiulijet",
     movieLink: "https://www.youtube.com/watch?v=O9jZMbL2aQc",
-    image: "../../pav/barsciai.jpg",
+    image: "../../pav/moliugutroskinys.jpg",
 }
 
 days[14] = {
