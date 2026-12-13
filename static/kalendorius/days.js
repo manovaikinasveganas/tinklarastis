@@ -82,7 +82,7 @@ days[13] = {
 days[14] = {
     movie: "Ponas Stebukladaris",
     movieLink: "https://www.youtube.com/watch?v=Hjesz32evHI",
-    image: "../../pav/makovec.jpg",
+    image: "../../pav/batatukaris.jpg",
 }
 
 days[15] = {
