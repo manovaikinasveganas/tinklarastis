@@ -88,7 +88,7 @@ days[14] = {
 days[15] = {
     movie: "Antra Kalėdų diena",
     movieLink: "https://www.youtube.com/watch?v=OZTJcQA9kFE",
-    image: "../../pav/burokeliai.jpg",
+    image: "../../pav/falafeliaisuspinatais.jpg",
 }
 
 days[16] = {
