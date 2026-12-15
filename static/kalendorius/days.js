@@ -94,7 +94,7 @@ days[15] = {
 days[16] = {
     movie: "Kalėdos Kaslberio pilyje",
     movieLink: "https://www.youtube.com/watch?v=f7k7PfOsgZ0",
-    image: "../../pav/strufoli.jpg",
+    image: "../../pav/triufeliai2.jpg",
 }
 
 days[17] = {
