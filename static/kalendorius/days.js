@@ -100,7 +100,7 @@ days[16] = {
 days[17] = {
     movie: "Projektas Kalėdos",
     movieLink: "https://www.youtube.com/watch?v=ky8P_wavHHY",
-    image: "../../pav/florentines.jpg",
+    image: "../../pav/bolivinesbalandosavinzirniusalotos.jpg",
 }
 
 days[18] = {
