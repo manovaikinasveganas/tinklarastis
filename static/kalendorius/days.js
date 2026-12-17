@@ -106,7 +106,7 @@ days[17] = {
 days[18] = {
     movie: "Laimingiausias laikas",
     movieLink: "https://www.youtube.com/watch?v=h58HkQV1gHY",
-    image: "../../pav/zalizirniai.jpg",
+    image: "../../pav/bounty.jpg",
 }
 
 days[19] = {
