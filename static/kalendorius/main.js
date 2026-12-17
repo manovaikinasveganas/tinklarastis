@@ -57,7 +57,7 @@ function renderDay(dayIndex, day) {
         ">
 
         <!-- front side -->
-        <img src="../../kalendorius/card-day${dayIndex}.png?v=233" style="
+        <img src="../../kalendorius/card-day${dayIndex}.png?v=234" style="
             position:absolute;
             inset:0;
             width:100%;
