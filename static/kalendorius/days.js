@@ -112,7 +112,7 @@ days[18] = {
 days[19] = {
     movie: "Kalėdų kronikos",
     movieLink: "https://www.youtube.com/watch?v=YaeDa_Uempk",
-    image: "../../pav/glogg.jpg",
+    image: "../../pav/kroketai.jpg",
 }
 
 days[20] = {
