@@ -46,7 +46,7 @@ function renderDay(dayIndex, day) {
     ">
 
         <!-- back side -->
-        <img src="../../kalendorius/card-back.png?v=234" style="
+        <img src="../../kalendorius/card-back.png?v=235" style="
             position:absolute;
             inset:0;
             width:100%;
@@ -57,7 +57,7 @@ function renderDay(dayIndex, day) {
         ">
 
         <!-- front side -->
-        <img src="../../kalendorius/card-day${dayIndex}.png?v=235" style="
+        <img src="../../kalendorius/card-day${dayIndex}.png?v=236" style="
             position:absolute;
             inset:0;
             width:100%;

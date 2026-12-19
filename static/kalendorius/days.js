@@ -118,7 +118,7 @@ days[19] = {
 days[20] = {
     movie: "Fredo Kalėdos",
     movieLink: "https://www.youtube.com/watch?v=VzXjtxZaGS8",
-    image: "../../pav/gratinas.jpg",
+    image: "../../pav/radharanesdovana.jpg",
 }
 
 days[21] = {
