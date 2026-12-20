@@ -124,7 +124,7 @@ days[20] = {
 days[21] = {
     movie: "Du purpleliai",
     movieLink: "https://www.youtube.com/watch?v=W3F-mcyEcnE",
-    image: "../../pav/zalios_pupeles.jpg",
+    image: "../../pav/makaronaisulesiais.jpg",
 }
 
 days[22] = {
