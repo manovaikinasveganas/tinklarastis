@@ -130,7 +130,7 @@ days[21] = {
 days[22] = {
     movie: "Santa Beany. Christmas special",
     movieLink: "https://www.youtube.com/watch?v=hRi_Xrs73yw",
-    image: "../../pav/vaisiu_salotos.jpg",
+    image: "../../pav/darzoveshumuse.jpg",
 }
 
 days[23] = {
