@@ -142,7 +142,7 @@ days[23] = {
 days[24] = {
     movie: "Linksmų Kalėdų",
     movieLink: "https://www.youtube.com/watch?v=etVNDk_l3YY",
-    image: "../../pav/batatu-salotos.jpg",
+    image: "../../pav/kreminiaimakaronai.jpg",
 }
 
 days[25] = {
