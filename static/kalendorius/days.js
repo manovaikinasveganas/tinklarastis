@@ -136,7 +136,7 @@ days[22] = {
 days[23] = {
     movie: "Kalėdos Cherry Lane gatvėje",
     movieLink: "https://www.youtube.com/watch?v=MVUnXVgnznI",
-    image: "../../pav/sumustinis.jpg",
+    image: "../../pav/Oreokeksiukai.jpg",
 }
 
 days[24] = {
