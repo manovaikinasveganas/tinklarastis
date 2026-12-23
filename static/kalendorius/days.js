@@ -148,6 +148,6 @@ days[24] = {
 days[25] = {
     movie: "Atstumtieji",
     movieLink: "https://www.youtube.com/watch?v=AhKLpJmHhIg",
-    image: "../../pav/pyrageliai.jpg",
+    image: "../../pav/triufelispuodelyje.jpg",
 }
 
